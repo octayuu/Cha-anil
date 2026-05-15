@@ -1,0 +1,599 @@
+/* =========================
+   RESET
+========================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* =========================
+   BODY
+========================= */
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#050505;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* =========================
+   HEADER GLASS
+========================= */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+
+  padding:22px 7%;
+
+  background:rgba(10,10,10,0.45);
+  backdrop-filter:blur(18px);
+
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+header.scrolled{
+  background: rgba(5,5,5,0.75);
+  backdrop-filter: blur(22px);
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+/* =========================
+   NAV
+========================= */
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+   max-width: 1500px;
+  margin: auto;
+  gap:20px;
+}
+
+.nav-left,
+.nav-right{
+  display:flex;
+  align-items:center;
+
+  /* MÁS SEPARACIÓN */
+  gap:100px;
+}
+
+/* =========================
+   LOGO
+========================= */
+.nav-center img{
+  height:60px;
+  transition:0.4s ease;
+}
+
+.nav-center img:hover{
+  transform:scale(1.08);
+  filter:drop-shadow(0 0 12px rgba(200,76,255,0.4));
+}
+
+/* =========================
+   LINKS
+========================= */
+a{
+  text-decoration:none;
+  color:white;
+
+  font-size:0.95rem;
+  letter-spacing:1px;
+  font-weight:500;
+
+  position:relative;
+
+  transition:0.35s ease;
+}
+
+a::after{
+  content:"";
+  position:absolute;
+
+  left:0;
+  bottom:-6px;
+
+  width:0%;
+  height:2px;
+
+  background:linear-gradient(
+    90deg,
+    #7b2cff,
+    #d946ef
+  );
+
+  transition:0.4s ease;
+}
+
+a:hover::after{
+  width:100%;
+}
+
+a:hover{
+  color:#d946ef;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+  position:relative;
+
+  height:100svh;
+  min-height:750px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.35) 0%,
+      rgba(0,0,0,0.55) 45%,
+      rgba(0,0,0,0.82) 80%,
+      #050505 100%
+    ),
+    url("../Imagenes/CHANILFONDO.jpeg");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  background-attachment:fixed;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  overflow:hidden;
+}
+
+/* =========================
+   FADE HERO
+========================= */
+.hero::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+
+  width:100%;
+  height:260px;
+
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.25) 30%,
+    rgba(0,0,0,0.65) 70%,
+    #050505 100%
+  );
+}
+
+/* =========================
+   HERO CONTENT
+========================= */
+.hero-content{
+  position:relative;
+  z-index:2;
+
+  max-width:850px;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:clamp(2.7rem,6vw,5rem);
+  line-height:1.1;
+
+  margin-bottom:20px;
+
+  letter-spacing:2px;
+}
+
+.hero-content p{
+  font-size:1.1rem;
+  color:#d0d0d0;
+
+  line-height:1.9;
+
+  max-width:700px;
+  margin:auto;
+}
+
+/* =========================
+   BOTON
+========================= */
+.btn{
+  display:inline-block;
+
+  margin-top:35px;
+  padding:15px 40px;
+
+  border-radius:50px;
+
+  background:linear-gradient(
+    135deg,
+    #d946ef,
+    #7b2cff
+  );
+
+  color:white;
+  font-weight:bold;
+  letter-spacing:1px;
+
+  transition:0.4s ease;
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* GLOW */
+.btn::before{
+  content:"";
+
+  position:absolute;
+  width:200%;
+  height:200%;
+
+  background:radial-gradient(
+    circle,
+    rgba(255,255,255,0.35),
+    transparent
+  );
+
+  top:-50%;
+  left:-50%;
+
+  opacity:0;
+  transition:0.5s;
+}
+
+.btn:hover::before{
+  opacity:1;
+  top:-25%;
+  left:-25%;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+
+  box-shadow:
+  0 10px 35px rgba(217,70,239,0.25);
+}
+
+/* =========================
+   SECTION
+========================= */
+section{
+  padding:120px 8%;
+  position:relative;
+}
+
+/* =========================
+   TITULOS
+========================= */
+.section-title{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.section-title span{
+  letter-spacing:4px;
+  font-size:0.75rem;
+  color:#c84cff;
+}
+
+.section-title h2{
+  font-size:clamp(2rem,4vw,3.3rem);
+  margin-top:15px;
+}
+
+.section-title p{
+  max-width:700px;
+  margin:20px auto 0;
+
+  color:#bdbdbd;
+  line-height:1.8;
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.03);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  border-radius:25px;
+
+  padding:35px;
+
+  backdrop-filter:blur(12px);
+
+  transition:0.45s ease;
+
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+
+  position:absolute;
+  top:-100%;
+  left:-100%;
+
+  width:220px;
+  height:220px;
+
+  border-radius:50%;
+
+  background:rgba(192,38,211,0.15);
+
+  transition:0.6s ease;
+}
+
+.card:hover::before{
+  top:-60px;
+  left:-60px;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+
+  border-color:rgba(200,76,255,0.45);
+
+  box-shadow:
+  0 10px 35px rgba(200,76,255,0.15);
+}
+
+.card h3{
+  margin-bottom:15px;
+  font-size:1.3rem;
+}
+
+.card p{
+  color:#cfcfcf;
+  line-height:1.8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  padding:40px;
+  text-align:center;
+
+  background:#080808;
+  color:#8d8d8d;
+
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+/* ==================================================
+   LAPTOP / TABLET GRANDE
+================================================== */
+@media (max-width: 1200px){
+
+  .nav-left,
+  .nav-right{
+    gap:50px;
+  }
+
+  .hero-content h1{
+    font-size:4rem;
+  }
+
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+@media (max-width: 992px){
+
+  header{
+    padding:18px 5%;
+  }
+
+  .nav{
+    gap:30px;
+    
+  }
+
+  .nav-left,
+  .nav-right{
+    gap:30px;
+  }
+
+  .nav-center img{
+    height:55px;
+  }
+
+  a{
+    font-size:0.9rem;
+  }
+
+  .hero{
+    min-height:700px;
+    background-attachment:scroll;
+  }
+
+  .hero-content{
+    max-width:700px;
+  }
+
+  .hero-content h1{
+    font-size:3.2rem;
+  }
+
+  .hero-content p{
+    font-size:1rem;
+  }
+
+}
+
+/* ==================================================
+   MÓVIL GRANDE
+================================================== */
+@media(max-width:768px){
+
+  header{
+    padding:15px 20px;
+  }
+
+  .nav{
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .nav-left,
+  .nav-right{
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .nav-center{
+    order:-1;
+  }
+
+  .nav-center img{
+    height:50px;
+  }
+
+  a{
+    font-size:0.85rem;
+  }
+
+  .hero{
+    min-height:650px;
+    padding:0 20px;
+
+    background-attachment:scroll;
+  }
+
+  .hero::after{
+    height:180px;
+  }
+
+  .hero-content{
+    padding-top:80px;
+  }
+
+  .hero-content h1{
+    font-size:2.5rem;
+    line-height:1.2;
+  }
+
+  .hero-content p{
+    font-size:0.98rem;
+    line-height:1.7;
+  }
+
+  section{
+    padding:80px 20px;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .btn{
+    width:100%;
+    max-width:320px;
+  }
+}
+
+/* ==================================================
+   MÓVIL PEQUEÑO
+================================================== */
+@media(max-width:480px){
+
+  header{
+    padding:14px 15px;
+  }
+
+  .nav{
+    gap:15px;
+  }
+
+  .nav-left,
+  .nav-right{
+    gap:15px;
+  }
+
+  .nav-center img{
+    height:45px;
+  }
+
+  a{
+    font-size:0.8rem;
+    letter-spacing:0.5px;
+  }
+
+  .hero{
+    min-height:600px;
+  }
+
+  .hero-content{
+    padding:0 10px;
+    padding-top:70px;
+  }
+
+  .hero-content h1{
+    font-size:2rem;
+  }
+
+  .hero-content p{
+    font-size:0.9rem;
+  }
+
+  .section-title h2{
+    font-size:1.8rem;
+  }
+
+  .card{
+    padding:25px;
+  }
+
+  .btn{
+    padding:14px 25px;
+    font-size:0.9rem;
+  }
+
+  footer{
+    font-size:0.85rem;
+  }
+}
+
+.hero-content{
+  animation: fadeHero 1.2s ease;
+}
+
+@keyframes fadeHero{
+
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}

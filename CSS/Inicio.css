@@ -1,0 +1,211 @@
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#050505;
+    color:#fff;
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+/* =========================
+   TIPOGRAFÍA
+========================= */
+h1{
+    font-size:clamp(2rem,5vw,3.3rem);
+}
+
+h2{
+    font-size:clamp(1.3rem,3vw,2rem);
+}
+
+p{
+    font-size:clamp(0.95rem,2vw,1rem);
+    color:#d0d0d0;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header{
+    text-align:center;
+    padding:50px 20px 35px;
+
+    background:linear-gradient(
+        to bottom,
+        #0a0a0a,
+        #050505
+    );
+
+    border-bottom:1px solid rgba(168,85,247,0.18);
+}
+
+.logo{
+    width:90px;
+    margin-bottom:15px;
+}
+
+.header h1{
+    color:#c084fc;
+    margin-bottom:8px;
+    font-weight:700;
+}
+
+.header p{
+    opacity:0.8;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+.contenedor-informacion{
+    width:min(92%, 1000px);
+    margin:40px auto;
+
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+.cuadro-info{
+    position:relative;
+
+    padding:28px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(10px);
+
+    transition:0.3s ease;
+
+    overflow:hidden;
+}
+
+.cuadro-info:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(168,85,247,0.12);
+    border-color:rgba(168,85,247,0.25);
+}
+
+/* Línea lateral */
+.cuadro-info::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:5px;
+    height:100%;
+}
+
+/* Colores */
+.sobre::before{
+    background:#c084fc;
+}
+
+.mision::before{
+    background:#a855f7;
+}
+
+.vision::before{
+    background:#8b5cf6;
+}
+
+/* Títulos */
+.cuadro-info h2{
+    color:#c084fc;
+    margin-bottom:12px;
+}
+
+/* Párrafos */
+.cuadro-info p{
+    margin-bottom:10px;
+    opacity:0.9;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    margin-top:40px;
+    padding:22px;
+
+    text-align:center;
+
+    background:#0d0d0d;
+    border-top:1px solid rgba(255,255,255,0.05);
+
+    color:#888;
+    font-size:0.9rem;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media(max-width:768px){
+
+    .header{
+        padding:40px 18px 28px;
+    }
+
+    .logo{
+        width:75px;
+    }
+
+    .contenedor-informacion{
+        width:94%;
+        gap:15px;
+        margin:30px auto;
+    }
+
+    .cuadro-info{
+        padding:22px 18px;
+        border-radius:16px;
+    }
+
+    .cuadro-info:hover{
+        transform:none;
+        box-shadow:none;
+    }
+
+    p{
+        line-height:1.7;
+    }
+}
+
+/* =========================
+   RESPONSIVE CELULAR
+========================= */
+@media(max-width:480px){
+
+    .header h1{
+        font-size:2rem;
+    }
+
+    .header p{
+        font-size:0.9rem;
+    }
+
+    .cuadro-info h2{
+        font-size:1.5rem;
+    }
+
+    .cuadro-info{
+        padding:18px 16px;
+    }
+
+    footer{
+        font-size:0.8rem;
+    }
+}

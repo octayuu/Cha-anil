@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto</title>
+
+  <link rel="stylesheet" href="CSS/Contacto.css">    
+  <link rel="icon" href="Imagenes\LOGO_CHAN_SIN_FONDO.png">
+
+  <!-- ICONOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<section id="contacto">
+
+  <div class="fondo"></div>
+
+  <div class="contenido">
+
+    <!-- IZQUIERDA -->
+    <div class="info">
+      <img src="Imagenes/LOGO_CHAN_SIN_FONDO.png" class="logo">
+      <h1>Experiencia Cha’anil</h1>
+      <p class="frase">La naturaleza une, el espíritu impulsa</p>
+    </div>
+
+    <!-- DERECHA -->
+    <div class="contacto-container">
+
+      <div class="contacto-cards">
+
+        <div class="contacto-card" onclick="abrirPanel('instagram')">
+          <i class="fab fa-instagram"></i>
+          <span>Instagram</span>
+        </div>
+
+        <div class="contacto-card" onclick="abrirPanel('correo')">
+          <i class="fas fa-envelope"></i>
+          <span>Correo</span>
+        </div>
+
+        <div class="contacto-card" onclick="abrirPanel('telefono')">
+          <i class="fas fa-phone"></i>
+          <span>Teléfono</span>
+        </div>
+
+        <div class="contacto-card" onclick="abrirPanel('ubicacion')">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Ubicación</span>
+        </div>
+
+      </div>
+
+      <!-- PANEL -->
+      <div class="panel" id="panel">
+        <span class="cerrar" onclick="cerrarPanel()">✖</span>
+        <div id="contenido-panel"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="JAVA/Contacto.js"></script>
+
+</body>
+</html>

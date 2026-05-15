@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reservar | CHA'ANIL</title>
+
+<link rel="stylesheet" href="CSS/reservar.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-content">
+        <h1>CHA'ANIL</h1>
+        <p class="sub">Experiencias empresariales premium</p>
+
+        <h2>Transforma tu equipo en alto rendimiento</h2>
+
+        <p class="desc">
+            Programas de <b>Team Building</b> diseñados para fortalecer la comunicación,
+            liderazgo y cohesión en tu empresa.
+        </p>
+
+        <div class="beneficios">
+            <div>
+                <h3>Enfoque empresarial</h3>
+                <span>Equipos reales</span>
+            </div>
+            <div>
+                <h3>Experiencia completa</h3>
+                <span>Logística total</span>
+            </div>
+            <div>
+                <h3>Resultados reales</h3>
+                <span>Impacto medible</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-img">
+        <img src="Imagenes/negro.webp">
+    </div>
+</header>
+
+<main class="contenedor">
+
+    <!-- EXPERIENCIAS -->
+    <h2 class="titulo-seccion">Nuestras experiencias</h2>
+    <section id="paquetesGrid" class="paquetes-grid"></section>
+
+    <!-- FORMULARIO -->
+    <section id="detalle" class="hidden">
+
+        <div class="card">
+            <h2 id="nombrePaquete"></h2>
+            <div id="descripcionPaquete" class="descripcion-pro"></div>
+            <h3 id="precioBase"></h3>
+        </div>
+
+        <div class="formulario">
+            <h3>Datos de la empresa</h3>
+
+            <input type="text" id="empresa" placeholder="Empresa">
+            <input type="text" id="nombre" placeholder="Responsable">
+            <input type="email" id="correo" placeholder="Correo">
+            <input type="tel" id="telefono" placeholder="Teléfono" maxlength="10">
+
+            <label>Fecha inicio</label>
+            <input type="date" id="fechaInicio">
+
+            <label>Fecha fin</label>
+            <input type="date" id="fechaFin" readonly>
+
+            <div class="total-box">
+                <h3>Total</h3>
+                <p id="total"></p>
+            </div>
+
+            <button id="continuarBtn" class="btn-continuar">
+    Continuar al pago →
+</button>
+        </div>
+    </section>
+
+    <!-- PAGO -->
+    <section id="pago" class="hidden">
+        <div class="card">
+            <h2>Confirmación</h2>
+
+            <label><input type="radio" name="pago" value="Transferencia"> Transferencia</label>
+            <label><input type="radio" name="pago" value="Debito"> Débito</label>
+            <label><input type="radio" name="pago" value="Credito"> Crédito</label>
+
+            <div id="camposPago"></div>
+
+            <button id="confirmarBtn">Confirmar</button>
+        </div>
+    </section>
+
+</main>
+
+<script src="JAVA/reservar.js"></script>
+<footer>
+  <p>© 2026 CHA’ANIL - Todos los derechos reservados</p>
+</footer>
+</body>
+</html>

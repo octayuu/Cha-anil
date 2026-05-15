@@ -1,0 +1,272 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BASE GLOBAL
+========================= */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #050505;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* =========================
+   TEXTO RESPONSIVE
+========================= */
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+p {
+  font-size: clamp(0.95rem, 2vw, 1rem);
+}
+
+/* =========================
+   FONDO
+========================= */
+.fondo {
+  position: fixed; /* 🔥 mejor que absolute */
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(138,43,226,0.25), transparent 60%);
+  z-index: 0;
+  animation: pulso 6s infinite alternate;
+}
+
+@keyframes pulso {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+#contacto {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.contenido {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   IZQUIERDA
+========================= */
+.info {
+  padding: clamp(30px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+  width: clamp(140px, 20vw, 220px);
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 25px rgba(168,85,247,0.8));
+}
+
+.info h1 {
+  color: #c084fc;
+}
+
+.frase {
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+/* =========================
+   DERECHA
+========================= */
+.contacto-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: clamp(30px, 5vw, 80px);
+}
+
+/* =========================
+   CARDS
+========================= */
+.contacto-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.contacto-card {
+  width: 100%;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: 0.3s;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.contacto-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  background: rgba(168,85,247,0.25);
+}
+
+.contacto-card i {
+  font-size: 1.5rem;
+}
+
+/* =========================
+   PANEL
+========================= */
+.panel {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 0;
+  overflow: hidden;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(25px);
+  border-radius: 20px;
+  transition: 0.4s;
+  padding: 0;
+  position: relative;
+}
+
+.panel.activo {
+  max-height: 500px;
+  padding: 25px;
+}
+
+/* CONTENIDO PANEL */
+#contenido-panel {
+  text-align: center;
+}
+
+#contenido-panel h2 {
+  margin-bottom: 10px;
+}
+
+#contenido-panel p {
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+/* =========================
+   QR
+========================= */
+.qr {
+  width: clamp(120px, 40%, 180px);
+  margin: 15px auto;
+  border-radius: 15px;
+  padding: 10px;
+  background: white;
+  display: block;
+}
+
+/* =========================
+   BOTÓN
+========================= */
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: clamp(10px, 2vw, 14px) clamp(18px, 3vw, 25px);
+  border-radius: 25px;
+  background: linear-gradient(135deg, #a855f7, #6d28d9);
+  color: white;
+  text-decoration: none;
+}
+
+/* =========================
+   TEXTO CONTACTO
+========================= */
+.texto-contacto {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  margin-top: 10px;
+}
+
+/* =========================
+   CERRAR
+========================= */
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+}
+
+/* ==================================================
+   📲 TABLETS
+================================================== */
+@media (max-width: 1024px) {
+
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .info {
+    border-right: none;
+    text-align: center;
+    align-items: center;
+  }
+
+  .contacto-container {
+    padding: 40px 20px;
+  }
+}
+
+/* ==================================================
+   📱 MÓVILES
+================================================== */
+@media (max-width: 600px) {
+
+  .contenido {
+    min-height: auto;
+  }
+
+  .info {
+    padding: 30px 20px;
+  }
+
+  .contacto-container {
+    padding: 30px 15px;
+  }
+
+  .contacto-card {
+    padding: 16px;
+  }
+
+  .contacto-card:hover {
+    transform: none;
+  }
+
+  .panel.activo {
+    max-height: 600px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

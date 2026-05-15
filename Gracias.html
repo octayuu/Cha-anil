@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gracias | CHA'ANIL</title>
+<link rel="icon" href="Imagenes\LOGO_CHAN_SIN_FONDO.png">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #050505, #0f172a);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        animation: fadeIn 1s ease;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 16px;
+        opacity: 0.8;
+    }
+
+    .check {
+        font-size: 60px;
+        margin-bottom: 20px;
+        color: #22c55e;
+        animation: pop 0.6s ease;
+    }
+
+    .brand {
+        margin-top: 20px;
+        font-size: 14px;
+        opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes pop {
+        from {transform: scale(0);}
+        to {transform: scale(1);}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="check">✔</div>
+    <h1>Gracias por confiar en CHA'ANIL</h1>
+    <p>Tu reservación ha sido confirmada exitosamente.</p>
+    <p>Hemos generado tu comprobante en PDF.</p>
+
+    <div class="brand">
+        Experiencias empresariales premium
+    </div>
+</div>
+
+<script>
+
+    setTimeout(() => {
+        window.location.href = "Principal.html";
+    }, 4000);
+</script>
+
+</body>
+</html>
